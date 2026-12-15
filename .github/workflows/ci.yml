@@ -13,15 +13,30 @@ jobs:
   test:
     name: Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
+    env:
+      # onefact 的胶囊链路复用同级 ai-capsule 内核（见 onefact/capsule_bridge.py）。
+      # CI 中把该仓库 checkout 到工作区内，并用 CAPSULE_HOME / PYTHONPATH 指过去。
+      CAPSULE_HOME: ${{ github.workspace }}/ai-capsule-src
+      PYTHONPATH: ${{ github.workspace }}/ai-capsule-src
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.11", "3.13"]
     steps:
       - uses: actions/checkout@v4
+      - name: checkout ai-capsule (capsule 内核依赖)
+        uses: actions/checkout@v4
+        with:
+          repository: yimeng2026/ai-capsule
+          path: ai-capsule-src
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      # test_ts_syntax_with_node 依赖 `node --experimental-strip-types --check`；
+      # runner 默认 Node 24 不支持该组合，固定到 Node 22。
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: install test deps
         run: python -m pip install -r requirements-dev.txt
       - name: pytest
