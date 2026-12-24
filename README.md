@@ -2,8 +2,8 @@
 
 
 > [!NOTE]
-> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-10 · 6 次提交 · **独立工具产品**
-> 🏠 [账户主页](https://github.com/yimeng2026) ｜ 🗂 [全目录 garden-index](https://github.com/yimeng2026/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/yimeng2026/garden-registry)
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-25 · 提交历史见 [commits](https://github.com/YIMENGLAOSHI/onefact/commits/main) · **独立工具产品**
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
 
 > 规格改一行，SDK、测试、changelog 同源重编；破坏性变更自动拦下，每个版本封成可复现胶囊。
 
@@ -123,7 +123,7 @@ CHANGELOG——这是"同源"的硬证据：任一端漂移，`spec_hash` 就对
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: yimeng2026/onefact@v1
+- uses: YIMENGLAOSHI/onefact@v1
   with:
     base-spec: spec.json    # 基线（默认分支）
     head-spec: spec.json    # PR 中的版本
@@ -195,7 +195,7 @@ Action 同样支持：`with:` 里传 `approval-file`、`reviewers-required`、
 
 ## 胶囊闭环
 
-`snapshot` 复用 [ai-capsule](https://github.com/yimeng2026/ai-capsule) 内核
+`snapshot` 复用 [ai-capsule](https://github.com/YIMENGLAOSHI/ai-capsule) 内核
 （设 `CAPSULE_HOME` 或放在同级目录）。配方**自包含**：引用胶囊内的
 `spec.snapshot.json` 而非机器上的原始路径，重放时内核先把快照还原到输出目录，
 再从快照编译。有上一版时连 `prev.snapshot.json` 一起带上，CHANGELOG 也能逐字节复现。
